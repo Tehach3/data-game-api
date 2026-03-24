@@ -25,6 +25,18 @@ export class EventAlreadyClosedException extends AppException {
   }
 }
 
+export class NoActiveSessionException extends AppException {
+  constructor() {
+    super(
+      'No existe ninguna sesión de evento activa',
+      'Se requiere un evento con estado OPEN para registrar partidas. Abre un evento antes de enviar datos.',
+      'No hay ningún evento activo en este momento. Contacta al administrador.',
+      'error.session.no_active',
+      HttpStatus.FORBIDDEN,
+    );
+  }
+}
+
 export class EventNotFoundException extends AppException {
   constructor(sessionId: string) {
     super(

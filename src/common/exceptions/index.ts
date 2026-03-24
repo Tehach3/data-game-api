@@ -8,6 +8,7 @@ export {
   EventAlreadyOpenException,
   EventAlreadyClosedException,
   EventNotFoundException,
+  NoActiveSessionException,
 } from './business.exceptions';
 export {
   DatabaseConnectionException,

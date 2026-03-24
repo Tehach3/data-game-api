@@ -9,6 +9,7 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor';
 import { MessagesService } from './common/messages/messages.service';
 import { EventsModule } from './events/events.module';
+import { MatchesModule } from './matches/matches.module';
 import yamlLoader from './config/yaml.loader';
 
 @Module({
@@ -19,6 +20,7 @@ import yamlLoader from './config/yaml.loader';
       load: [yamlLoader],
     }),
     EventsModule,
+    MatchesModule,
     MongooseModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (cfg: ConfigService) => {

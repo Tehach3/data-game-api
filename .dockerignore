@@ -1,0 +1,26 @@
+# Dependencias (se instalan dentro del contenedor)
+node_modules
+
+# Build previo
+dist
+
+# Variables de entorno — nunca se hornean en la imagen
+.env
+.env.*
+!.env.example
+
+# Control de versiones
+.git
+.gitignore
+
+# Cobertura y logs
+coverage
+*.log
+npm-debug.log*
+
+# IDEs
+.vscode
+.idea
+
+# Archivos de SO
+.DS_Store

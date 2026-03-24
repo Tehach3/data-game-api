@@ -6,6 +6,7 @@ import {
   EventSessionSchema,
 } from '../events/schemas/event-session.schema';
 import { SessionGuard } from './guards/session.guard';
+import { ParseMatchArrayPipe } from './pipes/parse-match-array.pipe';
 import { MatchesController } from './matches.controller';
 import { MatchesService } from './matches.service';
 
@@ -18,6 +19,6 @@ import { MatchesService } from './matches.service';
     ]),
   ],
   controllers: [MatchesController],
-  providers: [MatchesService, SessionGuard],
+  providers: [MatchesService, SessionGuard, ParseMatchArrayPipe],
 })
 export class MatchesModule {}

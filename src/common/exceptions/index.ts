@@ -9,6 +9,7 @@ export {
   EventAlreadyClosedException,
   EventNotFoundException,
   NoActiveSessionException,
+  EmptyBulkPayloadException,
 } from './business.exceptions';
 export {
   DatabaseConnectionException,

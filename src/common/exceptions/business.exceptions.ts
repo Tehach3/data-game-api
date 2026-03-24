@@ -25,6 +25,18 @@ export class EventAlreadyClosedException extends AppException {
   }
 }
 
+export class EmptyBulkPayloadException extends AppException {
+  constructor() {
+    super(
+      'El array de partidas está vacío',
+      'El endpoint bulk requiere al menos una partida en el array. Se recibió un array vacío [].',
+      'Debes enviar al menos una partida para poder procesar el lote.',
+      'error.match.empty_bulk',
+      HttpStatus.UNPROCESSABLE_ENTITY,
+    );
+  }
+}
+
 export class NoActiveSessionException extends AppException {
   constructor() {
     super(

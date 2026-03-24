@@ -3,10 +3,12 @@ import {
   Controller,
   HttpCode,
   HttpStatus,
+  ParseArrayPipe,
   Post,
   UseGuards,
 } from '@nestjs/common';
 import {
+  ApiBody,
   ApiOperation,
   ApiResponse,
   ApiSecurity,
@@ -15,6 +17,7 @@ import {
 import { ErrorResponseDto } from '../common/dto/error-response.dto';
 import { SessionGuard } from './guards/session.guard';
 import { ActiveSession } from './decorators/active-session.decorator';
+import { ParseMatchArrayPipe } from './pipes/parse-match-array.pipe';
 import { MatchesService } from './matches.service';
 import { BulkMatchResponseDto } from './dto/bulk-match-response.dto';
 import { CreateMatchDto } from './dto/create-match.dto';
@@ -85,10 +88,12 @@ export class MatchesController {
   @ApiOperation({
     summary: 'Registrar partidas en lote (modo offline)',
     description:
-      'Inserta un lote de partidas almacenadas localmente durante periodos sin conexión. ' +
-      'Usa `insertMany` con `ordered: false`, por lo que fallos individuales no detienen ' +
-      'la inserción del resto del lote. Retorna el conteo de insertados y fallidos.',
+      'Inserta un lote de partidas almacenadas localmente durante periodos sin conexion. ' +
+      'Cada elemento del array es validado individualmente. ' +
+      'Usa `insertMany` con `ordered: false`: los fallos individuales no detienen el resto del lote. ' +
+      'Retorna el conteo de insertados y fallidos. El array debe contener al menos una partida.',
   })
+  @ApiBody({ type: [CreateMatchDto], description: 'Array de partidas a insertar' })
   @ApiResponse({
     status: 200,
     description: 'Lote procesado. Retorna conteo de insertados y fallidos.',
@@ -101,21 +106,22 @@ export class MatchesController {
   })
   @ApiResponse({
     status: 403,
-    description: 'No existe ningún evento activo.',
+    description: 'No existe ningun evento activo.',
     type: ErrorResponseDto,
   })
   @ApiResponse({
     status: 422,
-    description: 'El body no es un array o algún elemento no superó la validación.',
+    description: 'El array esta vacio o algun elemento no supero la validacion.',
     type: ErrorResponseDto,
   })
   @ApiResponse({
     status: 503,
-    description: 'Sin conexión a la base de datos.',
+    description: 'Sin conexion a la base de datos.',
     type: ErrorResponseDto,
   })
   async bulkCreateMatches(
-    @Body() dtos: CreateMatchDto[],
+    @Body(ParseMatchArrayPipe)
+    dtos: CreateMatchDto[],
     @ActiveSession() session: EventSessionDocument,
   ): Promise<BulkMatchResponseDto> {
     return this.matchesService.bulkCreateMatches(dtos, session);
